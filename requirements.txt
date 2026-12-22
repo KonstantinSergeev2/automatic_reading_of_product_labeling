@@ -1,0 +1,6 @@
+nvidia-nvjitlink-cu12==12.9.86
+numpy==2.4.6
+opencv-contrib-python==4.10.0.84
+paddlex[ocr-core]==3.3.13
+paddleocr==3.3.0
+streamlit==1.68.0

@@ -1,0 +1,316 @@
+[2026/12/22 08:05:46] ppocr INFO: Architecture : 
+[2026/12/22 08:05:46] ppocr INFO:     Backbone : 
+[2026/12/22 08:05:46] ppocr INFO:         name : PPLCNetV3
+[2026/12/22 08:05:46] ppocr INFO:         scale : 0.95
+[2026/12/22 08:05:46] ppocr INFO:     Head : 
+[2026/12/22 08:05:46] ppocr INFO:         head_list : 
+[2026/12/22 08:05:46] ppocr INFO:             CTCHead : 
+[2026/12/22 08:05:46] ppocr INFO:                 Head : 
+[2026/12/22 08:05:46] ppocr INFO:                     fc_decay : 1e-05
+[2026/12/22 08:05:46] ppocr INFO:                 Neck : 
+[2026/12/22 08:05:46] ppocr INFO:                     depth : 2
+[2026/12/22 08:05:46] ppocr INFO:                     dims : 120
+[2026/12/22 08:05:46] ppocr INFO:                     hidden_dims : 120
+[2026/12/22 08:05:46] ppocr INFO:                     kernel_size : [1, 3]
+[2026/12/22 08:05:46] ppocr INFO:                     name : svtr
+[2026/12/22 08:05:46] ppocr INFO:                     use_guide : True
+[2026/12/22 08:05:46] ppocr INFO:             NRTRHead : 
+[2026/12/22 08:05:46] ppocr INFO:                 max_text_length : 25
+[2026/12/22 08:05:46] ppocr INFO:                 nrtr_dim : 384
+[2026/12/22 08:05:46] ppocr INFO:         name : MultiHead
+[2026/12/22 08:05:46] ppocr INFO:     Transform : None
+[2026/12/22 08:05:46] ppocr INFO:     algorithm : SVTR_LCNet
+[2026/12/22 08:05:46] ppocr INFO:     model_type : rec
+[2026/12/22 08:05:46] ppocr INFO: Eval : 
+[2026/12/22 08:05:46] ppocr INFO:     dataset : 
+[2026/12/22 08:05:46] ppocr INFO:         data_dir : ../rec_pilot
+[2026/12/22 08:05:46] ppocr INFO:         label_file_list : ['../rec_pilot/rec_gt_train.txt']
+[2026/12/22 08:05:46] ppocr INFO:         name : SimpleDataSet
+[2026/12/22 08:05:46] ppocr INFO:         transforms : 
+[2026/12/22 08:05:46] ppocr INFO:             DecodeImage : 
+[2026/12/22 08:05:46] ppocr INFO:                 channel_first : False
+[2026/12/22 08:05:46] ppocr INFO:                 img_mode : BGR
+[2026/12/22 08:05:46] ppocr INFO:             MultiLabelEncode : 
+[2026/12/22 08:05:46] ppocr INFO:                 gtc_encode : NRTRLabelEncode
+[2026/12/22 08:05:46] ppocr INFO:             RecResizeImg : 
+[2026/12/22 08:05:46] ppocr INFO:                 image_shape : [3, 48, 320]
+[2026/12/22 08:05:46] ppocr INFO:             KeepKeys : 
+[2026/12/22 08:05:46] ppocr INFO:                 keep_keys : ['image', 'label_ctc', 'label_gtc', 'length', 'valid_ratio']
+[2026/12/22 08:05:46] ppocr INFO:     loader : 
+[2026/12/22 08:05:46] ppocr INFO:         batch_size_per_card : 4
+[2026/12/22 08:05:46] ppocr INFO:         drop_last : False
+[2026/12/22 08:05:46] ppocr INFO:         num_workers : 0
+[2026/12/22 08:05:46] ppocr INFO:         shuffle : False
+[2026/12/22 08:05:46] ppocr INFO: Global : 
+[2026/12/22 08:05:46] ppocr INFO:     cal_metric_during_train : True
+[2026/12/22 08:05:46] ppocr INFO:     character_dict_path : ./ppocr/utils/dict/ppocrv5_cyrillic_dict.txt
+[2026/12/22 08:05:46] ppocr INFO:     checkpoints : None
+[2026/12/22 08:05:46] ppocr INFO:     d2s_train_image_shape : [3, 48, 320]
+[2026/12/22 08:05:46] ppocr INFO:     debug : False
+[2026/12/22 08:05:46] ppocr INFO:     distributed : False
+[2026/12/22 08:05:46] ppocr INFO:     epoch_num : 3
+[2026/12/22 08:05:46] ppocr INFO:     eval_batch_step : [0, 2]
+[2026/12/22 08:05:46] ppocr INFO:     infer_img : None
+[2026/12/22 08:05:46] ppocr INFO:     infer_mode : False
+[2026/12/22 08:05:46] ppocr INFO:     log_smooth_window : 20
+[2026/12/22 08:05:46] ppocr INFO:     max_text_length : 25
+[2026/12/22 08:05:46] ppocr INFO:     model_name : cyrillic_PP-OCRv5_mobile_rec
+[2026/12/22 08:05:46] ppocr INFO:     pretrained_model : pretrained/cyrillic_PP-OCRv5_mobile_rec_pretrained.pdparams
+[2026/12/22 08:05:46] ppocr INFO:     print_batch_step : 1
+[2026/12/22 08:05:46] ppocr INFO:     save_epoch_step : 1
+[2026/12/22 08:05:46] ppocr INFO:     save_inference_dir : None
+[2026/12/22 08:05:46] ppocr INFO:     save_model_dir : output/cyrillic_pilot_corrected
+[2026/12/22 08:05:46] ppocr INFO:     save_res_path : ./output/rec/predicts_cyrillic_ppocrv5.txt
+[2026/12/22 08:05:46] ppocr INFO:     seed : 2027
+[2026/12/22 08:05:46] ppocr INFO:     use_gpu : False
+[2026/12/22 08:05:46] ppocr INFO:     use_space_char : True
+[2026/12/22 08:05:46] ppocr INFO:     use_visualdl : False
+[2026/12/22 08:05:46] ppocr INFO: Loss : 
+[2026/12/22 08:05:46] ppocr INFO:     loss_config_list : 
+[2026/12/22 08:05:46] ppocr INFO:         CTCLoss : None
+[2026/12/22 08:05:46] ppocr INFO:         NRTRLoss : None
+[2026/12/22 08:05:46] ppocr INFO:     name : MultiLoss
+[2026/12/22 08:05:46] ppocr INFO: Metric : 
+[2026/12/22 08:05:46] ppocr INFO:     ignore_space : False
+[2026/12/22 08:05:46] ppocr INFO:     main_indicator : acc
+[2026/12/22 08:05:46] ppocr INFO:     name : RecMetric
+[2026/12/22 08:05:46] ppocr INFO: Optimizer : 
+[2026/12/22 08:05:46] ppocr INFO:     beta1 : 0.9
+[2026/12/22 08:05:46] ppocr INFO:     beta2 : 0.999
+[2026/12/22 08:05:46] ppocr INFO:     lr : 
+[2026/12/22 08:05:46] ppocr INFO:         learning_rate : 5e-05
+[2026/12/22 08:05:46] ppocr INFO:         name : Cosine
+[2026/12/22 08:05:46] ppocr INFO:         warmup_epoch : 0
+[2026/12/22 08:05:46] ppocr INFO:     name : Adam
+[2026/12/22 08:05:46] ppocr INFO:     regularizer : 
+[2026/12/22 08:05:46] ppocr INFO:         factor : 3e-05
+[2026/12/22 08:05:46] ppocr INFO:         name : L2
+[2026/12/22 08:05:46] ppocr INFO: PostProcess : 
+[2026/12/22 08:05:46] ppocr INFO:     name : CTCLabelDecode
+[2026/12/22 08:05:46] ppocr INFO: Train : 
+[2026/12/22 08:05:46] ppocr INFO:     dataset : 
+[2026/12/22 08:05:46] ppocr INFO:         data_dir : ../rec_pilot
+[2026/12/22 08:05:46] ppocr INFO:         ds_width : False
+[2026/12/22 08:05:46] ppocr INFO:         ext_op_transform_idx : 1
+[2026/12/22 08:05:46] ppocr INFO:         label_file_list : ['../rec_pilot/rec_gt_train.txt']
+[2026/12/22 08:05:46] ppocr INFO:         name : MultiScaleDataSet
+[2026/12/22 08:05:46] ppocr INFO:         transforms : 
+[2026/12/22 08:05:46] ppocr INFO:             DecodeImage : 
+[2026/12/22 08:05:46] ppocr INFO:                 channel_first : False
+[2026/12/22 08:05:46] ppocr INFO:                 img_mode : BGR
+[2026/12/22 08:05:46] ppocr INFO:             RecConAug : 
+[2026/12/22 08:05:46] ppocr INFO:                 ext_data_num : 2
+[2026/12/22 08:05:46] ppocr INFO:                 image_shape : [48, 320, 3]
+[2026/12/22 08:05:46] ppocr INFO:                 max_text_length : 25
+[2026/12/22 08:05:46] ppocr INFO:                 prob : 0.5
+[2026/12/22 08:05:46] ppocr INFO:             RecAug : None
+[2026/12/22 08:05:46] ppocr INFO:             MultiLabelEncode : 
+[2026/12/22 08:05:46] ppocr INFO:                 gtc_encode : NRTRLabelEncode
+[2026/12/22 08:05:46] ppocr INFO:             KeepKeys : 
+[2026/12/22 08:05:46] ppocr INFO:                 keep_keys : ['image', 'label_ctc', 'label_gtc', 'length', 'valid_ratio']
+[2026/12/22 08:05:46] ppocr INFO:     loader : 
+[2026/12/22 08:05:46] ppocr INFO:         batch_size_per_card : 4
+[2026/12/22 08:05:46] ppocr INFO:         drop_last : True
+[2026/12/22 08:05:46] ppocr INFO:         num_workers : 0
+[2026/12/22 08:05:46] ppocr INFO:         shuffle : True
+[2026/12/22 08:05:46] ppocr INFO:     sampler : 
+[2026/12/22 08:05:46] ppocr INFO:         divided_factor : [8, 16]
+[2026/12/22 08:05:46] ppocr INFO:         first_bs : 4
+[2026/12/22 08:05:46] ppocr INFO:         fix_bs : True
+[2026/12/22 08:05:46] ppocr INFO:         is_training : True
+[2026/12/22 08:05:46] ppocr INFO:         name : MultiScaleSampler
+[2026/12/22 08:05:46] ppocr INFO:         scales : [[320, 48]]
+[2026/12/22 08:05:46] ppocr INFO: profiler_options : None
+[2026/12/22 08:05:46] ppocr INFO: train with paddle 3.2.0 and device Place(cpu)
+[2026/12/22 08:05:46] ppocr INFO: Initialize indexes of datasets:['../rec_pilot/rec_gt_train.txt']
+[2026/12/22 08:05:46] ppocr INFO: Initialize indexes of datasets:['../rec_pilot/rec_gt_train.txt']
+[2026/12/22 08:05:47] ppocr INFO: train dataloader has 4 iters
+[2026/12/22 08:05:47] ppocr INFO: valid dataloader has 4 iters
+[2026/12/22 08:05:47] ppocr INFO: load pretrain successful from pretrained/cyrillic_PP-OCRv5_mobile_rec_pretrained
+[2026/12/22 08:05:47] ppocr INFO: During the training process, after the 0th iteration, an evaluation is run every 2 iterations
+[2026/12/22 08:05:51] ppocr INFO: epoch: [1/3], global_step: 1, lr: 0.000050, acc: 0.000000, norm_edit_dis: 0.166669, CTCLoss: 69.594055, NRTRLoss: 2.504814, loss: 72.098869, avg_reader_cost: 0.11563 s, avg_batch_cost: 4.29095 s, avg_samples: 4.0, ips: 0.93219 samples/s, eta: 0:00:47
+[2026/12/22 08:05:55] ppocr INFO: epoch: [1/3], global_step: 2, lr: 0.000050, acc: 0.000000, norm_edit_dis: 0.219575, CTCLoss: 63.712500, NRTRLoss: 2.282523, loss: 65.995022, avg_reader_cost: 0.00200 s, avg_batch_cost: 4.15026 s, avg_samples: 4.0, ips: 0.96380 samples/s, eta: 0:00:42
+[2026/12/22 08:05:59] ppocr INFO: cur metric, acc: 0.49999958333368055, norm_edit_dis: 0.7981152476023731, fps: 3.2786683713707427
+[2026/12/22 08:05:59] ppocr INFO: save best model is to output/cyrillic_pilot_corrected\best_accuracy
+[2026/12/22 08:05:59] ppocr INFO: best metric, acc: 0.49999958333368055, is_float16: False, norm_edit_dis: 0.7981152476023731, fps: 3.2786683713707427, best_epoch: 1
+[2026/12/22 08:06:03] ppocr INFO: epoch: [1/3], global_step: 3, lr: 0.000049, acc: 0.000000, norm_edit_dis: 0.198663, CTCLoss: 66.286713, NRTRLoss: 2.203165, loss: 68.489876, avg_reader_cost: 0.00200 s, avg_batch_cost: 3.95257 s, avg_samples: 4.0, ips: 1.01200 samples/s, eta: 0:00:37
+[2026/12/22 08:06:03] ppocr INFO: save model in output/cyrillic_pilot_corrected\latest
+[2026/12/22 08:06:03] ppocr INFO: save model in output/cyrillic_pilot_corrected\iter_epoch_1
+[2026/12/22 08:06:07] ppocr INFO: epoch: [2/3], global_step: 4, lr: 0.000048, acc: 0.000000, norm_edit_dis: 0.203127, CTCLoss: 65.967415, NRTRLoss: 2.217172, loss: 68.184586, avg_reader_cost: 0.33364 s, avg_batch_cost: 4.46903 s, avg_samples: 4.0, ips: 0.89505 samples/s, eta: 0:00:29
+[2026/12/22 08:06:12] ppocr INFO: cur metric, acc: 0.49999958333368055, norm_edit_dis: 0.8365576758844764, fps: 2.861587232314898
+[2026/12/22 08:06:12] ppocr INFO: save best model is to output/cyrillic_pilot_corrected\best_accuracy
+[2026/12/22 08:06:12] ppocr INFO: best metric, acc: 0.49999958333368055, is_float16: False, norm_edit_dis: 0.8365576758844764, fps: 2.861587232314898, best_epoch: 2
+[2026/12/22 08:06:16] ppocr INFO: epoch: [2/3], global_step: 5, lr: 0.000047, acc: 0.000000, norm_edit_dis: 0.207591, CTCLoss: 65.971558, NRTRLoss: 2.203165, loss: 67.879295, avg_reader_cost: 0.00112 s, avg_batch_cost: 4.39101 s, avg_samples: 4.0, ips: 0.91095 samples/s, eta: 0:00:25
+[2026/12/22 08:06:22] ppocr INFO: epoch: [2/3], global_step: 6, lr: 0.000045, acc: 0.000000, norm_edit_dis: 0.240036, CTCLoss: 65.809837, NRTRLoss: 2.131698, loss: 67.739468, avg_reader_cost: 0.00200 s, avg_batch_cost: 5.16998 s, avg_samples: 4.0, ips: 0.77370 samples/s, eta: 0:00:22
+[2026/12/22 08:06:26] ppocr INFO: cur metric, acc: 0.5833328472226273, norm_edit_dis: 0.8571429761903769, fps: 2.6398049304151217
+[2026/12/22 08:06:26] ppocr INFO: save best model is to output/cyrillic_pilot_corrected\best_accuracy
+[2026/12/22 08:06:26] ppocr INFO: best metric, acc: 0.5833328472226273, is_float16: False, norm_edit_dis: 0.8571429761903769, fps: 2.6398049304151217, best_epoch: 2
+[2026/12/22 08:06:27] ppocr INFO: save model in output/cyrillic_pilot_corrected\latest
+[2026/12/22 08:06:27] ppocr INFO: save model in output/cyrillic_pilot_corrected\iter_epoch_2
+[2026/12/22 08:06:31] ppocr INFO: epoch: [3/3], global_step: 7, lr: 0.000043, acc: 0.000000, norm_edit_dis: 0.272481, CTCLoss: 65.648117, NRTRLoss: 2.060231, loss: 67.599640, avg_reader_cost: 0.36471 s, avg_batch_cost: 4.89547 s, avg_samples: 4.0, ips: 0.81708 samples/s, eta: 0:00:13
+[2026/12/22 08:06:36] ppocr INFO: epoch: [3/3], global_step: 8, lr: 0.000040, acc: 0.000000, norm_edit_dis: 0.268384, CTCLoss: 61.739531, NRTRLoss: 1.979021, loss: 63.745407, avg_reader_cost: 0.00200 s, avg_batch_cost: 4.32936 s, avg_samples: 4.0, ips: 0.92392 samples/s, eta: 0:00:08
+[2026/12/22 08:06:40] ppocr INFO: cur metric, acc: 0.5833328472226273, norm_edit_dis: 0.8683036811755038, fps: 2.91373732669967
+[2026/12/22 08:06:40] ppocr INFO: save best model is to output/cyrillic_pilot_corrected\best_accuracy
+[2026/12/22 08:06:40] ppocr INFO: best metric, acc: 0.5833328472226273, is_float16: False, norm_edit_dis: 0.8683036811755038, fps: 2.91373732669967, best_epoch: 3
+[2026/12/22 08:06:44] ppocr INFO: epoch: [3/3], global_step: 9, lr: 0.000038, acc: 0.000000, norm_edit_dis: 0.272481, CTCLoss: 57.830944, NRTRLoss: 1.897812, loss: 59.891174, avg_reader_cost: 0.00200 s, avg_batch_cost: 4.41442 s, avg_samples: 4.0, ips: 0.90612 samples/s, eta: 0:00:04
+[2026/12/22 08:06:45] ppocr INFO: save model in output/cyrillic_pilot_corrected\latest
+[2026/12/22 08:06:45] ppocr INFO: save model in output/cyrillic_pilot_corrected\iter_epoch_3
+[2026/12/22 08:06:45] ppocr INFO: best metric, acc: 0.5833328472226273, is_float16: False, norm_edit_dis: 0.8683036811755038, fps: 2.91373732669967, best_epoch: 3
+[2026/12/22 08:13:40] ppocr INFO: Architecture : 
+[2026/12/22 08:13:40] ppocr INFO:     Backbone : 
+[2026/12/22 08:13:40] ppocr INFO:         name : PPLCNetV3
+[2026/12/22 08:13:40] ppocr INFO:         scale : 0.95
+[2026/12/22 08:13:40] ppocr INFO:     Head : 
+[2026/12/22 08:13:40] ppocr INFO:         head_list : 
+[2026/12/22 08:13:40] ppocr INFO:             CTCHead : 
+[2026/12/22 08:13:40] ppocr INFO:                 Head : 
+[2026/12/22 08:13:40] ppocr INFO:                     fc_decay : 1e-05
+[2026/12/22 08:13:40] ppocr INFO:                 Neck : 
+[2026/12/22 08:13:40] ppocr INFO:                     depth : 2
+[2026/12/22 08:13:40] ppocr INFO:                     dims : 120
+[2026/12/22 08:13:40] ppocr INFO:                     hidden_dims : 120
+[2026/12/22 08:13:40] ppocr INFO:                     kernel_size : [1, 3]
+[2026/12/22 08:13:40] ppocr INFO:                     name : svtr
+[2026/12/22 08:13:40] ppocr INFO:                     use_guide : True
+[2026/12/22 08:13:40] ppocr INFO:             NRTRHead : 
+[2026/12/22 08:13:40] ppocr INFO:                 max_text_length : 25
+[2026/12/22 08:13:40] ppocr INFO:                 nrtr_dim : 384
+[2026/12/22 08:13:40] ppocr INFO:         name : MultiHead
+[2026/12/22 08:13:40] ppocr INFO:     Transform : None
+[2026/12/22 08:13:40] ppocr INFO:     algorithm : SVTR_LCNet
+[2026/12/22 08:13:40] ppocr INFO:     model_type : rec
+[2026/12/22 08:13:40] ppocr INFO: Eval : 
+[2026/12/22 08:13:40] ppocr INFO:     dataset : 
+[2026/12/22 08:13:40] ppocr INFO:         data_dir : ../rec_pilot
+[2026/12/22 08:13:40] ppocr INFO:         label_file_list : ['../rec_pilot/rec_gt_train.txt']
+[2026/12/22 08:13:40] ppocr INFO:         name : SimpleDataSet
+[2026/12/22 08:13:40] ppocr INFO:         transforms : 
+[2026/12/22 08:13:40] ppocr INFO:             DecodeImage : 
+[2026/12/22 08:13:40] ppocr INFO:                 channel_first : False
+[2026/12/22 08:13:40] ppocr INFO:                 img_mode : BGR
+[2026/12/22 08:13:40] ppocr INFO:             MultiLabelEncode : 
+[2026/12/22 08:13:40] ppocr INFO:                 gtc_encode : NRTRLabelEncode
+[2026/12/22 08:13:40] ppocr INFO:             RecResizeImg : 
+[2026/12/22 08:13:40] ppocr INFO:                 image_shape : [3, 48, 320]
+[2026/12/22 08:13:40] ppocr INFO:             KeepKeys : 
+[2026/12/22 08:13:40] ppocr INFO:                 keep_keys : ['image', 'label_ctc', 'label_gtc', 'length', 'valid_ratio']
+[2026/12/22 08:13:40] ppocr INFO:     loader : 
+[2026/12/22 08:13:40] ppocr INFO:         batch_size_per_card : 4
+[2026/12/22 08:13:40] ppocr INFO:         drop_last : False
+[2026/12/22 08:13:40] ppocr INFO:         num_workers : 0
+[2026/12/22 08:13:40] ppocr INFO:         shuffle : False
+[2026/12/22 08:13:40] ppocr INFO: Global : 
+[2026/12/22 08:13:40] ppocr INFO:     cal_metric_during_train : True
+[2026/12/22 08:13:40] ppocr INFO:     character_dict_path : ./ppocr/utils/dict/ppocrv5_cyrillic_dict.txt
+[2026/12/22 08:13:40] ppocr INFO:     checkpoints : None
+[2026/12/22 08:13:40] ppocr INFO:     d2s_train_image_shape : [3, 48, 320]
+[2026/12/22 08:13:40] ppocr INFO:     debug : False
+[2026/12/22 08:13:40] ppocr INFO:     distributed : False
+[2026/12/22 08:13:40] ppocr INFO:     epoch_num : 3
+[2026/12/22 08:13:40] ppocr INFO:     eval_batch_step : [0, 2]
+[2026/12/22 08:13:40] ppocr INFO:     infer_img : None
+[2026/12/22 08:13:40] ppocr INFO:     infer_mode : False
+[2026/12/22 08:13:40] ppocr INFO:     log_smooth_window : 20
+[2026/12/22 08:13:40] ppocr INFO:     max_text_length : 25
+[2026/12/22 08:13:40] ppocr INFO:     model_name : cyrillic_PP-OCRv5_mobile_rec
+[2026/12/22 08:13:40] ppocr INFO:     pretrained_model : pretrained/cyrillic_PP-OCRv5_mobile_rec_pretrained.pdparams
+[2026/12/22 08:13:40] ppocr INFO:     print_batch_step : 1
+[2026/12/22 08:13:40] ppocr INFO:     save_epoch_step : 1
+[2026/12/22 08:13:40] ppocr INFO:     save_inference_dir : None
+[2026/12/22 08:13:40] ppocr INFO:     save_model_dir : output/cyrillic_pilot_corrected
+[2026/12/22 08:13:40] ppocr INFO:     save_res_path : ./output/rec/predicts_cyrillic_ppocrv5.txt
+[2026/12/22 08:13:40] ppocr INFO:     seed : 2027
+[2026/12/22 08:13:40] ppocr INFO:     use_gpu : False
+[2026/12/22 08:13:40] ppocr INFO:     use_space_char : True
+[2026/12/22 08:13:40] ppocr INFO:     use_visualdl : False
+[2026/12/22 08:13:40] ppocr INFO: Loss : 
+[2026/12/22 08:13:40] ppocr INFO:     loss_config_list : 
+[2026/12/22 08:13:40] ppocr INFO:         CTCLoss : None
+[2026/12/22 08:13:40] ppocr INFO:         NRTRLoss : None
+[2026/12/22 08:13:40] ppocr INFO:     name : MultiLoss
+[2026/12/22 08:13:40] ppocr INFO: Metric : 
+[2026/12/22 08:13:40] ppocr INFO:     ignore_space : False
+[2026/12/22 08:13:40] ppocr INFO:     main_indicator : acc
+[2026/12/22 08:13:40] ppocr INFO:     name : RecMetric
+[2026/12/22 08:13:40] ppocr INFO: Optimizer : 
+[2026/12/22 08:13:40] ppocr INFO:     beta1 : 0.9
+[2026/12/22 08:13:40] ppocr INFO:     beta2 : 0.999
+[2026/12/22 08:13:40] ppocr INFO:     lr : 
+[2026/12/22 08:13:40] ppocr INFO:         learning_rate : 5e-05
+[2026/12/22 08:13:40] ppocr INFO:         name : Cosine
+[2026/12/22 08:13:40] ppocr INFO:         warmup_epoch : 0
+[2026/12/22 08:13:40] ppocr INFO:     name : Adam
+[2026/12/22 08:13:40] ppocr INFO:     regularizer : 
+[2026/12/22 08:13:40] ppocr INFO:         factor : 3e-05
+[2026/12/22 08:13:40] ppocr INFO:         name : L2
+[2026/12/22 08:13:40] ppocr INFO: PostProcess : 
+[2026/12/22 08:13:40] ppocr INFO:     name : CTCLabelDecode
+[2026/12/22 08:13:40] ppocr INFO: Train : 
+[2026/12/22 08:13:40] ppocr INFO:     dataset : 
+[2026/12/22 08:13:40] ppocr INFO:         data_dir : ../rec_pilot
+[2026/12/22 08:13:40] ppocr INFO:         ds_width : False
+[2026/12/22 08:13:40] ppocr INFO:         ext_op_transform_idx : 1
+[2026/12/22 08:13:40] ppocr INFO:         label_file_list : ['../rec_pilot/rec_gt_train.txt']
+[2026/12/22 08:13:40] ppocr INFO:         name : MultiScaleDataSet
+[2026/12/22 08:13:40] ppocr INFO:         transforms : 
+[2026/12/22 08:13:40] ppocr INFO:             DecodeImage : 
+[2026/12/22 08:13:40] ppocr INFO:                 channel_first : False
+[2026/12/22 08:13:40] ppocr INFO:                 img_mode : BGR
+[2026/12/22 08:13:40] ppocr INFO:             RecConAug : 
+[2026/12/22 08:13:40] ppocr INFO:                 ext_data_num : 2
+[2026/12/22 08:13:40] ppocr INFO:                 image_shape : [48, 320, 3]
+[2026/12/22 08:13:40] ppocr INFO:                 max_text_length : 25
+[2026/12/22 08:13:40] ppocr INFO:                 prob : 0.5
+[2026/12/22 08:13:40] ppocr INFO:             RecAug : None
+[2026/12/22 08:13:40] ppocr INFO:             MultiLabelEncode : 
+[2026/12/22 08:13:40] ppocr INFO:                 gtc_encode : NRTRLabelEncode
+[2026/12/22 08:13:40] ppocr INFO:             KeepKeys : 
+[2026/12/22 08:13:40] ppocr INFO:                 keep_keys : ['image', 'label_ctc', 'label_gtc', 'length', 'valid_ratio']
+[2026/12/22 08:13:40] ppocr INFO:     loader : 
+[2026/12/22 08:13:40] ppocr INFO:         batch_size_per_card : 4
+[2026/12/22 08:13:40] ppocr INFO:         drop_last : True
+[2026/12/22 08:13:40] ppocr INFO:         num_workers : 0
+[2026/12/22 08:13:40] ppocr INFO:         shuffle : True
+[2026/12/22 08:13:40] ppocr INFO:     sampler : 
+[2026/12/22 08:13:40] ppocr INFO:         divided_factor : [8, 16]
+[2026/12/22 08:13:40] ppocr INFO:         first_bs : 4
+[2026/12/22 08:13:40] ppocr INFO:         fix_bs : True
+[2026/12/22 08:13:40] ppocr INFO:         is_training : True
+[2026/12/22 08:13:40] ppocr INFO:         name : MultiScaleSampler
+[2026/12/22 08:13:40] ppocr INFO:         scales : [[320, 48]]
+[2026/12/22 08:13:40] ppocr INFO: profiler_options : None
+[2026/12/22 08:13:40] ppocr INFO: train with paddle 3.2.0 and device Place(cpu)
+[2026/12/22 08:13:40] ppocr INFO: Initialize indexes of datasets:['../rec_pilot/rec_gt_train.txt']
+[2026/12/22 08:13:40] ppocr INFO: Initialize indexes of datasets:['../rec_pilot/rec_gt_train.txt']
+[2026/12/22 08:13:40] ppocr INFO: train dataloader has 4 iters
+[2026/12/22 08:13:40] ppocr INFO: valid dataloader has 4 iters
+[2026/12/22 08:13:40] ppocr INFO: load pretrain successful from pretrained/cyrillic_PP-OCRv5_mobile_rec_pretrained
+[2026/12/22 08:13:40] ppocr INFO: During the training process, after the 0th iteration, an evaluation is run every 2 iterations
+[2026/12/22 08:13:45] ppocr INFO: epoch: [1/3], global_step: 1, lr: 0.000050, acc: 0.000000, norm_edit_dis: 0.166669, CTCLoss: 69.594055, NRTRLoss: 2.504814, loss: 72.098869, avg_reader_cost: 0.07757 s, avg_batch_cost: 4.32594 s, avg_samples: 4.0, ips: 0.92466 samples/s, eta: 0:00:47
+[2026/12/22 08:13:49] ppocr INFO: epoch: [1/3], global_step: 2, lr: 0.000050, acc: 0.000000, norm_edit_dis: 0.219575, CTCLoss: 63.712500, NRTRLoss: 2.282523, loss: 65.995022, avg_reader_cost: 0.00214 s, avg_batch_cost: 4.34797 s, avg_samples: 4.0, ips: 0.91997 samples/s, eta: 0:00:43
+[2026/12/22 08:13:53] ppocr INFO: cur metric, acc: 0.49999958333368055, norm_edit_dis: 0.7981152476023731, fps: 3.069002739694955
+[2026/12/22 08:13:53] ppocr INFO: save best model is to output/cyrillic_pilot_corrected\best_accuracy
+[2026/12/22 08:13:53] ppocr INFO: best metric, acc: 0.49999958333368055, is_float16: False, norm_edit_dis: 0.7981152476023731, fps: 3.069002739694955, best_epoch: 1
+[2026/12/22 08:13:58] ppocr INFO: epoch: [1/3], global_step: 3, lr: 0.000049, acc: 0.000000, norm_edit_dis: 0.198663, CTCLoss: 66.286713, NRTRLoss: 2.203165, loss: 68.489876, avg_reader_cost: 0.00200 s, avg_batch_cost: 4.66353 s, avg_samples: 4.0, ips: 0.85772 samples/s, eta: 0:00:40
+[2026/12/22 08:13:58] ppocr INFO: save model in output/cyrillic_pilot_corrected\latest
+[2026/12/22 08:13:58] ppocr INFO: save model in output/cyrillic_pilot_corrected\iter_epoch_1
+[2026/12/22 08:14:02] ppocr INFO: epoch: [2/3], global_step: 4, lr: 0.000048, acc: 0.000000, norm_edit_dis: 0.203127, CTCLoss: 65.967415, NRTRLoss: 2.217172, loss: 68.184586, avg_reader_cost: 0.48004 s, avg_batch_cost: 4.61307 s, avg_samples: 4.0, ips: 0.86710 samples/s, eta: 0:00:31
+[2026/12/22 08:14:06] ppocr INFO: cur metric, acc: 0.49999958333368055, norm_edit_dis: 0.8365576758844764, fps: 3.090262614603208
+[2026/12/22 08:14:07] ppocr INFO: save best model is to output/cyrillic_pilot_corrected\best_accuracy
+[2026/12/22 08:14:07] ppocr INFO: best metric, acc: 0.49999958333368055, is_float16: False, norm_edit_dis: 0.8365576758844764, fps: 3.090262614603208, best_epoch: 2
+[2026/12/22 08:14:11] ppocr INFO: epoch: [2/3], global_step: 5, lr: 0.000047, acc: 0.000000, norm_edit_dis: 0.207591, CTCLoss: 65.971558, NRTRLoss: 2.203165, loss: 67.879295, avg_reader_cost: 0.00200 s, avg_batch_cost: 4.24109 s, avg_samples: 4.0, ips: 0.94315 samples/s, eta: 0:00:26
+[2026/12/22 08:14:15] ppocr INFO: epoch: [2/3], global_step: 6, lr: 0.000045, acc: 0.000000, norm_edit_dis: 0.240036, CTCLoss: 65.809837, NRTRLoss: 2.131698, loss: 67.739468, avg_reader_cost: 0.00100 s, avg_batch_cost: 4.30678 s, avg_samples: 4.0, ips: 0.92877 samples/s, eta: 0:00:22
+[2026/12/22 08:14:19] ppocr INFO: cur metric, acc: 0.5833328472226273, norm_edit_dis: 0.8571429761903769, fps: 2.8324294391939575
+[2026/12/22 08:14:20] ppocr INFO: save best model is to output/cyrillic_pilot_corrected\best_accuracy
+[2026/12/22 08:14:20] ppocr INFO: best metric, acc: 0.5833328472226273, is_float16: False, norm_edit_dis: 0.8571429761903769, fps: 2.8324294391939575, best_epoch: 2
+[2026/12/22 08:14:20] ppocr INFO: save model in output/cyrillic_pilot_corrected\latest
+[2026/12/22 08:14:20] ppocr INFO: save model in output/cyrillic_pilot_corrected\iter_epoch_2
+[2026/12/22 08:14:26] ppocr INFO: epoch: [3/3], global_step: 7, lr: 0.000043, acc: 0.000000, norm_edit_dis: 0.272481, CTCLoss: 65.648117, NRTRLoss: 2.060231, loss: 67.599640, avg_reader_cost: 0.46812 s, avg_batch_cost: 5.67300 s, avg_samples: 4.0, ips: 0.70509 samples/s, eta: 0:00:13
+[2026/12/22 08:14:31] ppocr INFO: epoch: [3/3], global_step: 8, lr: 0.000040, acc: 0.000000, norm_edit_dis: 0.268384, CTCLoss: 61.739531, NRTRLoss: 1.979021, loss: 63.745407, avg_reader_cost: 0.00100 s, avg_batch_cost: 4.98759 s, avg_samples: 4.0, ips: 0.80199 samples/s, eta: 0:00:09
+[2026/12/22 08:14:35] ppocr INFO: cur metric, acc: 0.5833328472226273, norm_edit_dis: 0.8683036811755038, fps: 2.662844598398462
+[2026/12/22 08:14:35] ppocr INFO: save best model is to output/cyrillic_pilot_corrected\best_accuracy
+[2026/12/22 08:14:35] ppocr INFO: best metric, acc: 0.5833328472226273, is_float16: False, norm_edit_dis: 0.8683036811755038, fps: 2.662844598398462, best_epoch: 3
+[2026/12/22 08:14:40] ppocr INFO: epoch: [3/3], global_step: 9, lr: 0.000038, acc: 0.000000, norm_edit_dis: 0.272481, CTCLoss: 57.830944, NRTRLoss: 1.897812, loss: 59.891174, avg_reader_cost: 0.00300 s, avg_batch_cost: 5.08160 s, avg_samples: 4.0, ips: 0.78715 samples/s, eta: 0:00:04
+[2026/12/22 08:14:41] ppocr INFO: save model in output/cyrillic_pilot_corrected\latest
+[2026/12/22 08:14:41] ppocr INFO: save model in output/cyrillic_pilot_corrected\iter_epoch_3
+[2026/12/22 08:14:41] ppocr INFO: best metric, acc: 0.5833328472226273, is_float16: False, norm_edit_dis: 0.8683036811755038, fps: 2.662844598398462, best_epoch: 3
